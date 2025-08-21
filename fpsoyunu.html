@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Basit FPS Oyunu</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #222; color: white; }
+    #hedef {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: red;
+    }
+    #puan {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="puan">Puan: 0</div>
+  <div id="hedef"></div>
+
+  <script>
+    const hedef = document.getElementById("hedef");
+    const puanGoster = document.getElementById("puan");
+    let puan = 0;
+
+    // Rastgele konum
+    function yeniHedef() {
+      const x = Math.random() * (window.innerWidth - 50);
+      const y = Math.random() * (window.innerHeight - 50);
+      hedef.style.left = x + "px";
+      hedef.style.top = y + "px";
+    }
+
+    // Tıklayınca puan ver
+    hedef.addEventListener("click", () => {
+      puan++;
+      puanGoster.textContent = "Puan: " + puan;
+      yeniHedef();
+    });
+
+    // İlk konum
+    yeniHedef();
+  </script>
+</body>
+</html>
